@@ -1,0 +1,285 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 250" width="1000" height="250" role="img" aria-label="Yasiru Thushmitha — Web &amp; Software Developer · Cybersecurity Researcher">
+  <defs>
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#06080f"/>
+      <stop offset="52%" stop-color="#0c1222"/>
+      <stop offset="100%" stop-color="#111936"/>
+    </linearGradient>
+    <linearGradient id="accent-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00f5ff"/>
+      <stop offset="50%" stop-color="#818cf8"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+    <linearGradient id="logo-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00f5ff"/>
+      <stop offset="55%" stop-color="#0044C2"/>
+      <stop offset="100%" stop-color="#7c3aed"/>
+    </linearGradient>
+    <linearGradient id="scan-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00f5ff" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#00f5ff" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#818cf8" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="orb-1" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#00f5ff" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#00f5ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orb-2" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#7c3aed" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#7c3aed" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#1e293b" stroke-width="0.75"/>
+    </pattern>
+    <clipPath id="card-clip">
+      <rect x="0" y="0" width="1000" height="250" rx="18"/>
+    </clipPath>
+  </defs>
+
+  <style>
+    .title {
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      font-weight: 800;
+      font-size: 38px;
+      fill: #f8fafc;
+      letter-spacing: 0.4px;
+    }
+    .handle {
+      font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
+      font-size: 12.5px;
+      fill: #94a3b8;
+    }
+    .badge-text {
+      font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+      fill: #34d399;
+      letter-spacing: 1px;
+    }
+    .role-text {
+      font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
+      font-size: 14px;
+      fill: #cbd5e1;
+      opacity: 0;
+    }
+    .code-float {
+      font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
+      font-size: 10.5px;
+      fill: #64748b;
+    }
+
+    /* STAGE 1 -> 3: Logo appears centered, holds, glides right */
+    .logo-stage {
+      animation: logoFlow 2.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes logoFlow {
+      0%   { opacity: 0; transform: translate(-330px, -24px); }
+      14%  { opacity: 1; transform: translate(-330px, -24px); }
+      58%  { opacity: 1; transform: translate(-330px, -24px); }
+      100% { opacity: 1; transform: translate(0px, 0px); }
+    }
+    .logo-pop {
+      animation: popIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @keyframes popIn {
+      0%   { transform: scale(0.45); opacity: 0; }
+      65%  { transform: scale(1.1);  opacity: 1; }
+      100% { transform: scale(1);    opacity: 1; }
+    }
+
+    /* STAGE 2 -> 3: Title appears centered under logo, glides left */
+    .title-stage {
+      animation: titleFlow 2.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes titleFlow {
+      0%   { opacity: 0; transform: translate(266px, 56px); }
+      26%  { opacity: 0; transform: translate(266px, 56px); }
+      46%  { opacity: 1; transform: translate(266px, 46px); }
+      58%  { opacity: 1; transform: translate(266px, 46px); }
+      100% { opacity: 1; transform: translate(0px, 0px); }
+    }
+
+    /* STAGE 4: Reveal orbital rings and left details */
+    .rings-reveal {
+      opacity: 0;
+      animation: ringsIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) 2.4s forwards;
+    }
+    @keyframes ringsIn {
+      0%   { opacity: 0; transform: scale(0.48); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    .accent-reveal {
+      opacity: 0;
+      transform-origin: 42px 120px;
+      animation: barGrow 0.6s cubic-bezier(0.22, 1, 0.36, 1) 2.45s forwards;
+    }
+    @keyframes barGrow {
+      0%   { opacity: 0; transform: scaleX(0); }
+      100% { opacity: 1; transform: scaleX(1); }
+    }
+    .left-pill   { opacity: 0; animation: slideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 2.55s forwards; }
+    .left-term   { opacity: 0; animation: slideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 2.75s forwards; }
+    .left-handle { opacity: 0; animation: slideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 2.95s forwards; }
+    .circuits    { opacity: 0; animation: fadeIn 0.8s ease-out 2.7s forwards; }
+
+    @keyframes slideUp {
+      0%   { opacity: 0; transform: translateY(10px); }
+      100% { opacity: 1; transform: translateY(0px); }
+    }
+    @keyframes fadeIn {
+      0%   { opacity: 0; }
+      100% { opacity: 1; }
+    }
+
+    /* CONTINUOUS AMBIENT MOTION */
+    .r1 { animation: cycle 12s infinite 2.9s; }
+    .r2 { animation: cycle 12s infinite 5.9s; }
+    .r3 { animation: cycle 12s infinite 8.9s; }
+    .r4 { animation: cycle 12s infinite 11.9s; }
+    @keyframes cycle {
+      0%   { opacity: 0; transform: translateY(5px); }
+      5%   { opacity: 1; transform: translateY(0px); }
+      20%  { opacity: 1; transform: translateY(0px); }
+      25%  { opacity: 0; transform: translateY(-5px); }
+      100% { opacity: 0; }
+    }
+    .cursor { animation: blink 1s step-end infinite; }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+    .pulse-ring {
+      animation: pulse 2.2s ease-out infinite 2.8s;
+    }
+    @keyframes pulse {
+      0%   { transform: scale(1); opacity: 0.85; }
+      100% { transform: scale(2.9); opacity: 0; }
+    }
+    .scan {
+      animation: scanMove 5.8s linear infinite;
+    }
+    @keyframes scanMove {
+      0%   { transform: translateX(-1000px); }
+      100% { transform: translateX(1000px); }
+    }
+    .float-a { animation: floatY 4.4s ease-in-out infinite; }
+    .float-b { animation: floatY 5.2s ease-in-out infinite 1.2s; }
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0px); }
+      50%      { transform: translateY(-5px); }
+    }
+  </style>
+
+  <g clip-path="url(#card-clip)">
+    <!-- Backdrop -->
+    <rect width="1000" height="250" fill="url(#bg-grad)"/>
+    <rect width="1000" height="250" fill="url(#grid)" opacity="0.55"/>
+
+    <!-- Ambient Orbs -->
+    <circle cx="170" cy="48" r="200" fill="url(#orb-1)"/>
+    <circle cx="830" cy="125" r="190" fill="url(#orb-2)"/>
+
+    <!-- Top glowing border sweep -->
+    <rect x="0" y="0" width="1000" height="3" fill="url(#accent-grad)" opacity="0.4"/>
+    <rect x="0" y="0" width="320" height="3" fill="url(#scan-grad)" class="scan"/>
+
+    <!-- Subtle circuit lines on bottom-right -->
+    <g class="circuits" stroke="#1e293b" stroke-width="1.2" fill="none">
+      <path d="M 650 220 L 700 220 L 718 202 L 758 202"/>
+      <circle cx="650" cy="220" r="2.6" fill="#00f5ff" stroke="none"/>
+      <path d="M 906 54 L 944 54 L 962 72 L 992 72"/>
+      <circle cx="962" cy="72" r="2.4" fill="#818cf8" stroke="none"/>
+      <text x="642" y="38" class="code-float" opacity="0.65">fn secure() -&gt; bool</text>
+      <text x="688" y="236" class="code-float" opacity="0.55">0x7F · CLEAN ARCH</text>
+    </g>
+
+    <!-- Status Pill (Top Left) -->
+    <g class="left-pill">
+      <rect x="42" y="32" width="222" height="26" rx="13" fill="#064e3b" stroke="#34d399" stroke-opacity="0.45" stroke-width="1"/>
+      <g transform="translate(56, 45)">
+        <circle r="4" fill="#34d399" opacity="0.5" class="pulse-ring"/>
+        <circle r="3.6" fill="#34d399"/>
+      </g>
+      <text x="69" y="49" class="badge-text">OPEN TO BUILD &amp; SECURE</text>
+    </g>
+
+    <!-- Title (Split Animation: Center -> Left) -->
+    <g class="title-stage">
+      <text x="42" y="106" class="title">Yasiru Thushmitha</text>
+    </g>
+
+    <!-- Accent bar below title -->
+    <g class="accent-reveal">
+      <rect x="42" y="119" width="128" height="3.5" rx="1.75" fill="url(#accent-grad)"/>
+      <circle cx="178" cy="120.75" r="2.6" fill="#34d399"/>
+    </g>
+
+    <!-- Cycling Terminal Role Strip -->
+    <g class="left-term">
+      <rect x="42" y="138" width="520" height="42" rx="10" fill="#0a0f1d" stroke="#1e293b" stroke-width="1"/>
+      <text x="58" y="164" font-family="'JetBrains Mono', Consolas, monospace" font-size="14" font-weight="700" fill="#00f5ff">&gt;_</text>
+      <text x="84" y="164" class="role-text r1">Web &amp; Software Developer</text>
+      <text x="84" y="164" class="role-text r2">Cybersecurity Researcher</text>
+      <text x="84" y="164" class="role-text r3">Systems Tooling in Rust &amp; Node.js</text>
+      <text x="84" y="164" class="role-text r4">Clean Code · Strong Security</text>
+      <rect x="536" y="150" width="8" height="17" rx="1.5" fill="#00f5ff" class="cursor"/>
+    </g>
+
+    <!-- Bottom Handle / Links Strip -->
+    <g class="left-handle">
+      <text x="42" y="210" class="handle">@ythushmitha-coder  ·  yasiruind.space  ·  Sri Lanka</text>
+    </g>
+
+    <!-- Right-side Orbital Rings + YasiruIND Geometric Y Monogram -->
+    <g transform="translate(830, 125)" class="logo-stage">
+      <!-- Expanding Orbital Rings -->
+      <g class="rings-reveal">
+        <circle r="92" fill="none" stroke="#00f5ff" stroke-width="1" stroke-dasharray="5 9" opacity="0.45">
+          <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="22s" repeatCount="indefinite"/>
+        </circle>
+        <circle r="76" fill="none" stroke="#818cf8" stroke-width="1.3" stroke-dasharray="32 14 8 14" opacity="0.65">
+          <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="14s" repeatCount="indefinite"/>
+        </circle>
+        <circle r="62" fill="none" stroke="#34d399" stroke-width="0.9" opacity="0.35"/>
+
+        <!-- Orbiting Nodes -->
+        <g>
+          <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="11s" repeatCount="indefinite"/>
+          <circle cx="92" cy="0" r="4" fill="#00f5ff"/>
+          <circle cx="-92" cy="0" r="3" fill="#34d399"/>
+        </g>
+        <g>
+          <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="8s" repeatCount="indefinite"/>
+          <circle cx="0" cy="-76" r="3.4" fill="#818cf8"/>
+        </g>
+      </g>
+
+      <!-- Emblem Core Disc -->
+      <g class="logo-pop">
+        <circle r="54" fill="#0d1526" stroke="#1e293b" stroke-width="1.5"/>
+        <circle r="48" fill="#0044C2" opacity="0.14"/>
+        <!-- Official YasiruIND Geometric Y Logo -->
+        <g transform="translate(-40, -43) scale(0.16)">
+          <path d="M 130 100 L 250 240 L 370 100 L 285 270 L 260 440 L 240 440 L 215 270 Z" fill="url(#logo-grad)" stroke="#0044C2" stroke-width="18" stroke-linejoin="round" stroke-linecap="round"/>
+        </g>
+      </g>
+
+      <!-- Floating Corner Tags -->
+      <g class="float-a circuits">
+        <rect x="-126" y="-82" width="52" height="20" rx="10" fill="#083344" stroke="#00f5ff" stroke-opacity="0.5" stroke-width="0.9"/>
+        <text x="-100" y="-68.5" text-anchor="middle" font-family="'JetBrains Mono', Consolas, monospace" font-size="9.5" font-weight="700" fill="#00f5ff">RUST</text>
+      </g>
+      <g class="float-b circuits">
+        <rect x="66" y="60" width="54" height="20" rx="10" fill="#2e1065" stroke="#818cf8" stroke-opacity="0.5" stroke-width="0.9"/>
+        <text x="93" y="73.5" text-anchor="middle" font-family="'JetBrains Mono', Consolas, monospace" font-size="9.5" font-weight="700" fill="#818cf8">SEC</text>
+      </g>
+    </g>
+
+    <!-- Bottom glowing scanline -->
+    <rect x="0" y="247" width="1000" height="3" fill="url(#accent-grad)" opacity="0.35"/>
+    <rect x="0" y="247" width="280" height="3" fill="url(#scan-grad)" class="scan"/>
+
+    <!-- Card Outer Border -->
+    <rect x="0.75" y="0.75" width="998.5" height="248.5" rx="17.25" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+  </g>
+</svg>

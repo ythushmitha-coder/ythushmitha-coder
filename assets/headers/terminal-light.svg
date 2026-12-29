@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 36" width="1000" height="36" role="img" aria-label="1. LIVE TERMINAL PROFILE">
+  <defs>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0284c7"/>
+      <stop offset="55%" stop-color="#4f46e5"/>
+      <stop offset="100%" stop-color="#059669" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="pulse" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0284c7" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#059669" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#4f46e5" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <text x="2" y="22" font-family="'Segoe UI', -apple-system, Roboto, sans-serif" font-size="16.5" font-weight="800" fill="#0284c7">1.</text>
+  <text x="26" y="22" font-family="'Segoe UI', -apple-system, Roboto, sans-serif" font-size="16.5" font-weight="800" fill="#0f172a" letter-spacing="0.9">LIVE TERMINAL PROFILE</text>
+  <text x="998" y="21" text-anchor="end" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5" font-weight="600" fill="#64748b" letter-spacing="0.9">AUTO-SYNCED HOURLY</text>
+  <line x1="2" y1="32" x2="998" y2="32" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="2" y="31" width="235" height="2.4" rx="1.2" fill="url(#accent)"/>
+  <rect x="-130" y="30.8" width="130" height="2.8" rx="1.4" fill="url(#pulse)">
+    <animate attributeName="x" from="-130" to="1000" dur="4.2s" repeatCount="indefinite"/>
+  </rect>
+</svg>

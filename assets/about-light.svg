@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 206" width="1000" height="206" role="img" aria-label="About Yasiru Thushmitha and Self-Updating Profile Automation">
+  <defs>
+    <linearGradient id="ag" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+  </defs>
+  <style>
+    .h { font-family: 'Segoe UI', -apple-system, Roboto, sans-serif; font-size: 16.5px; font-weight: 800; fill: #0f172a; }
+    .ey { font-family: 'JetBrains Mono', Consolas, monospace; font-size: 9.8px; font-weight: 700; fill: #0284c7; letter-spacing: 1.1px; }
+    .p { font-family: 'Segoe UI', -apple-system, Roboto, sans-serif; font-size: 12.6px; fill: #334155; }
+    .b { font-family: 'Segoe UI', -apple-system, Roboto, sans-serif; font-size: 12px; fill: #475569; }
+    .m { font-family: 'JetBrains Mono', Consolas, monospace; font-size: 10.5px; font-weight: 700; fill: #0f172a; }
+    .ms { font-family: 'JetBrains Mono', Consolas, monospace; font-size: 9.5px; fill: #64748b; }
+  </style>
+  <!-- Left Card: About -->
+  <rect x="1" y="1" width="590" height="204" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+  <rect x="26" y="1" width="110" height="3.2" rx="1.6" fill="url(#ag)"/>
+  <text x="26" y="34" class="ey">ABOUT YASIRU</text>
+  <text x="26" y="60" class="h">Building purposeful, security-aware software.</text>
+  <text x="26" y="85" class="p">I care about readable code, clean design, and systems that do exactly</text>
+  <text x="26" y="104" class="p">what they're supposed to do — without unnecessary complexity or bloat.</text>
+
+  <circle cx="33" cy="130" r="3.4" fill="#0284c7"/>
+  <text x="46" y="134" class="b"><tspan fill="#0f172a" font-weight="600">Exploring:</tspan> Cybersecurity research &amp; open-source tooling</text>
+
+  <circle cx="33" cy="154" r="3.4" fill="#4f46e5"/>
+  <text x="46" y="158" class="b"><tspan fill="#0f172a" font-weight="600">Learning:</tspan> Systems-level engineering with Rust &amp; low-level APIs</text>
+
+  <circle cx="33" cy="178" r="3.4" fill="#059669"/>
+  <text x="46" y="182" class="b"><tspan fill="#0f172a" font-weight="600">Ask me about:</tspan> Web dev, Node.js, Rust, Windows utilities &amp; security</text>
+
+  <!-- Right Card: Live Automation Pipeline -->
+  <rect x="612" y="1" width="387" height="204" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+  <rect x="636" y="1" width="100" height="3.2" rx="1.6" fill="#059669"/>
+  <text x="636" y="34" class="ey" fill="#059669">SELF-UPDATING PROFILE</text>
+  <text x="636" y="59" class="h">GitHub Actions Sync</text>
+
+  <!-- Automation Steps -->
+  <rect x="636" y="76" width="339" height="32" rx="9" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <circle cx="653" cy="92" r="4" fill="#0284c7">
+    <animate attributeName="opacity" values="1;0.35;1" dur="2.1s" repeatCount="indefinite"/>
+  </circle>
+  <text x="667" y="96" class="m">01 · Hourly Cron</text>
+  <text x="959" y="96" text-anchor="end" class="ms">0 * * * *</text>
+
+  <rect x="636" y="116" width="339" height="32" rx="9" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <circle cx="653" cy="132" r="4" fill="#4f46e5">
+    <animate attributeName="opacity" values="0.35;1;0.35" dur="2.1s" repeatCount="indefinite"/>
+  </circle>
+  <text x="667" y="136" class="m">02 · today.py</text>
+  <text x="959" y="136" text-anchor="end" class="ms">GitHub API fetch</text>
+
+  <rect x="636" y="156" width="339" height="32" rx="9" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <circle cx="653" cy="172" r="4" fill="#059669">
+    <animate attributeName="opacity" values="1;0.35;1" dur="2.1s" begin="0.7s" repeatCount="indefinite"/>
+  </circle>
+  <text x="667" y="176" class="m">03 · Commit SVGs</text>
+  <text x="959" y="176" text-anchor="end" class="ms">dark &amp; light cards</text>
+</svg>

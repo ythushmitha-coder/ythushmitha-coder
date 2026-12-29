@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 184" width="680" height="184" role="img" aria-label="Featured Builds and Security-Aware Tooling">
+  <defs>
+    <linearGradient id="pg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d1526"/>
+      <stop offset="100%" stop-color="#111c33"/>
+    </linearGradient>
+    <linearGradient id="lineG" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00f5ff"/>
+      <stop offset="60%" stop-color="#818cf8"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+  </defs>
+  <style>
+    .eyebrow { font-family: 'JetBrains Mono', Consolas, monospace; font-size: 10.5px; font-weight: 700; fill: #00f5ff; letter-spacing: 1.2px; }
+    .h1 { font-family: 'Segoe UI', -apple-system, Roboto, sans-serif; font-size: 22px; font-weight: 800; fill: #f8fafc; }
+    .body { font-family: 'Segoe UI', -apple-system, Roboto, sans-serif; font-size: 12.5px; fill: #94a3b8; }
+    .chip { font-family: 'JetBrains Mono', Consolas, monospace; font-size: 10px; font-weight: 700; fill: #cbd5e1; }
+    .stat-k { font-family: 'JetBrains Mono', Consolas, monospace; font-size: 9px; fill: #64748b; letter-spacing: 0.7px; }
+    .stat-v { font-family: 'Segoe UI', -apple-system, Roboto, sans-serif; font-size: 13px; font-weight: 700; fill: #f8fafc; }
+  </style>
+  <rect x="1" y="1" width="678" height="182" rx="16" fill="url(#pg)" stroke="#1e293b" stroke-width="1.4"/>
+  <rect x="24" y="1" width="150" height="3.2" rx="1.6" fill="url(#lineG)"/>
+
+  <!-- Live pill -->
+  <rect x="546" y="20" width="110" height="22" rx="11" fill="#064e3b" stroke="#34d399" stroke-opacity="0.45" stroke-width="0.9"/>
+  <circle cx="561" cy="31" r="3.4" fill="#34d399">
+    <animate attributeName="opacity" values="1;0.35;1" dur="1.8s" repeatCount="indefinite"/>
+  </circle>
+  <text x="572" y="34.5" font-family="'JetBrains Mono', Consolas, monospace" font-size="9.5" font-weight="700" fill="#34d399">SHIPPING 2026</text>
+
+  <text x="26" y="34" class="eyebrow">SELECTED ENGINEERING WORK</text>
+  <text x="26" y="66" class="h1">Production Web Apps &amp; Security Tooling</text>
+  <text x="26" y="90" class="body">Desktop utilities written in Rust, privacy-first cleaners, and full-stack web experiences</text>
+  <text x="26" y="108" class="body">built with clean architecture, minimal bloat, and security-first engineering.</text>
+
+  <!-- Mini Highlight Tiles -->
+  <rect x="26" y="126" width="148" height="40" rx="10" fill="#0f172a" stroke="#1e293b" stroke-width="1"/>
+  <text x="40" y="142" class="stat-k">PRIMARY</text>
+  <text x="40" y="158" class="stat-v" fill="#00f5ff">Rust &amp; TypeScript</text>
+
+  <rect x="184" y="126" width="148" height="40" rx="10" fill="#0f172a" stroke="#1e293b" stroke-width="1"/>
+  <text x="198" y="142" class="stat-k">FOCUS</text>
+  <text x="198" y="158" class="stat-v">Secure Systems</text>
+
+  <rect x="342" y="126" width="148" height="40" rx="10" fill="#0f172a" stroke="#1e293b" stroke-width="1"/>
+  <text x="356" y="142" class="stat-k">PLATFORM</text>
+  <text x="356" y="158" class="stat-v">Web &amp; Windows</text>
+
+  <rect x="500" y="126" width="156" height="40" rx="10" fill="#0f172a" stroke="#1e293b" stroke-width="1"/>
+  <text x="514" y="142" class="stat-k">PHILOSOPHY</text>
+  <text x="514" y="158" class="stat-v">Zero Bloat · Fast</text>
+</svg>

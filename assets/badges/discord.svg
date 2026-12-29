@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90.0 20" width="90.0" height="20" role="img" aria-label="Discord">
+  <linearGradient id="b" x2="0" y2="100%">
+    <stop offset="0" stop-color="#bbb" stop-opacity=".1"/>
+    <stop offset="1" stop-opacity=".1"/>
+  </linearGradient>
+  <clipPath id="a">
+    <rect x="3" width="84.0" height="20" rx="3" fill="#fff"/>
+  </clipPath>
+  <g clip-path="url(#a)">
+    <rect x="3" width="22.0" height="20" fill="#1e293b"/>
+    <rect x="25.0" width="62.0" height="20" fill="#5865F2"/>
+    <rect x="3" width="84.0" height="20" fill="url(#b)"/>
+  </g>
+  <g transform="translate(8, 4) scale(0.5)" fill="#fff">
+    <path d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a17.6 17.6 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.4C.6 9 -.3 13.5.1 17.9A19.7 19.7 0 0 0 6.1 21l1.3-2.1a12.8 12.8 0 0 1-2-.9l.5-.4a14 14 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 .9l1.3 2.1a19.6 19.6 0 0 0 6-3.1c.5-5.1-.8-9.5-3.6-13.5zM8.3 15.2c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.1 1.1 2.1 2.4-.9 2.4-2.1 2.4zm7.4 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.1 1.1 2.1 2.4-.9 2.4-2.1 2.4z"/>
+  </g>
+  <g fill="#fff" text-anchor="middle" font-family="DejaVu Sans,Verdana,Geneva,sans-serif" font-size="10.5" font-weight="600">
+    <text x="55.0" y="14.8" fill="#010101" fill-opacity=".3">Discord</text>
+    <text x="55.0" y="13.8">Discord</text>
+  </g>
+</svg>

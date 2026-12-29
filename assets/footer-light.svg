@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 58" width="1000" height="58" role="img" aria-label="Designed and Automated by Yasiru Thushmitha">
+  <defs>
+    <linearGradient id="fl" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0284c7" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#0284c7" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#4f46e5" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="fb" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0284c7" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#059669" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#4f46e5" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <line x1="0" y1="12" x2="1000" y2="12" stroke="#cbd5e1" stroke-width="1.2"/>
+  <line x1="0" y1="12" x2="1000" y2="12" stroke="url(#fl)" stroke-width="1.6"/>
+  <rect x="-180" y="10.5" width="180" height="3" rx="1.5" fill="url(#fb)">
+    <animate attributeName="x" from="-180" to="1000" dur="3.6s" repeatCount="indefinite"/>
+  </rect>
+  <text x="500" y="40" text-anchor="middle" font-family="'JetBrains Mono', Consolas, monospace" font-size="11.5" fill="#475569" letter-spacing="0.6">Designed &amp; Automated by Yasiru Thushmitha  •  yasiruind.space  •  Clean code · Strong security</text>
+</svg>

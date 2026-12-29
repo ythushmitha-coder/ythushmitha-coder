@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 538" width="1000" height="538" role="img" aria-label="Yasiru Thushmitha Live Terminal Profile Card">
+  <defs>
+    <linearGradient id="brandY" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00f5ff"/>
+      <stop offset="55%" stop-color="#0044C2"/>
+      <stop offset="100%" stop-color="#c084fc"/>
+    </linearGradient>
+    <linearGradient id="hdrBar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00f5ff"/>
+      <stop offset="55%" stop-color="#818cf8"/>
+      <stop offset="100%" stop-color="#3fb950"/>
+    </linearGradient>
+    <clipPath id="cardClip">
+      <rect x="0" y="0" width="1000" height="538" rx="16"/>
+    </clipPath>
+  </defs>
+  <style>
+    .mono { font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace; font-size: 14px; white-space: pre; }
+    .k { fill: #fbbf24; font-weight: 600; }
+    .cc { fill: #484f58; }
+    .cur { animation: blink 1s step-end infinite; }
+    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+    .bob { animation: bob 4.5s ease-in-out infinite; }
+    @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+  </style>
+
+  <g clip-path="url(#cardClip)">
+    <rect width="1000" height="538" fill="#0d1117"/>
+
+    <!-- Terminal Title Bar -->
+    <rect width="1000" height="42" fill="#161b22"/>
+    <circle cx="24" cy="21" r="6" fill="#ff5f56"/>
+    <circle cx="44" cy="21" r="6" fill="#ffbd2e"/>
+    <circle cx="64" cy="21" r="6" fill="#27c93f"/>
+    <text x="500" y="26" text-anchor="middle" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="600" fill="#8b949e">ythushmitha-coder@github:~ — fastfetch --live</text>
+    <rect x="866" y="10" width="112" height="22" rx="11" fill="#064e3b"/>
+    <circle cx="881" cy="21" r="3.4" fill="#3fb950">
+      <animate attributeName="opacity" values="1;0.3;1" dur="1.8s" repeatCount="indefinite"/>
+    </circle>
+    <text x="891" y="24.5" font-family="'JetBrains Mono', Consolas, monospace" font-size="10" font-weight="700" fill="#3fb950">LIVE SYNC</text>
+    <line x1="0" y1="42" x2="1000" y2="42" stroke="#21262d" stroke-width="1.2"/>
+
+    <!-- Left Panel: Animated YasiruIND Cyber Emblem -->
+    <rect x="28" y="68" width="310" height="440" rx="14" fill="#111827" stroke="#21262d" stroke-width="1.2"/>
+    <rect x="64" y="68" width="238" height="3" rx="1.5" fill="url(#hdrBar)"/>
+
+    <!-- Radar / Orbital Backdrop -->
+    <g transform="translate(183, 224)">
+      <circle r="112" fill="none" stroke="#21262d" stroke-width="1.2" stroke-dasharray="5 8"/>
+      <circle r="92" fill="none" stroke="#00f5ff" stroke-width="1.4" stroke-dasharray="28 16 10 16" opacity="0.55">
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="18s" repeatCount="indefinite"/>
+      </circle>
+      <circle r="74" fill="none" stroke="#818cf8" stroke-width="1.2" opacity="0.45">
+        <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="12s" repeatCount="indefinite"/>
+      </circle>
+      <g>
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="10s" repeatCount="indefinite"/>
+        <circle cx="112" cy="0" r="4" fill="#00f5ff"/>
+        <circle cx="-112" cy="0" r="3" fill="#3fb950"/>
+      </g>
+
+      <!-- Y Monogram -->
+      <g class="bob">
+        <circle r="62" fill="#0d1117" stroke="#21262d" stroke-width="1.5"/>
+        <circle r="54" fill="#0044C2" opacity="0.14"/>
+        <g transform="translate(-45, -49) scale(0.18)">
+          <path d="M 130 100 L 250 240 L 370 100 L 285 270 L 260 440 L 240 440 L 215 270 Z" fill="url(#brandY)" stroke="#0044C2" stroke-width="18" stroke-linejoin="round" stroke-linecap="round"/>
+        </g>
+      </g>
+    </g>
+
+    <!-- Left Panel Text Info -->
+    <text x="183" y="378" text-anchor="middle" font-family="'Segoe UI', -apple-system, Roboto, sans-serif" font-size="19" font-weight="800" fill="#f0f6fc">Yasiru Thushmitha</text>
+    <text x="183" y="401" text-anchor="middle" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" fill="#00f5ff">@ythushmitha-coder</text>
+
+    <!-- Mini Palette Swatches (neofetch homage) -->
+    <g transform="translate(107, 424)">
+      <rect x="0" y="0" width="22" height="10" rx="3" fill="#00f5ff"/>
+      <rect x="26" y="0" width="22" height="10" rx="3" fill="#0044C2"/>
+      <rect x="52" y="0" width="22" height="10" rx="3" fill="#818cf8"/>
+      <rect x="78" y="0" width="22" height="10" rx="3" fill="#c084fc"/>
+      <rect x="104" y="0" width="22" height="10" rx="3" fill="#3fb950"/>
+      <rect x="130" y="0" width="22" height="10" rx="3" fill="#fbbf24"/>
+    </g>
+
+    <rect x="54" y="454" width="258" height="32" rx="8" fill="#0d1117" stroke="#21262d" stroke-width="1"/>
+    <text x="183" y="474" text-anchor="middle" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5" fill="#8b949e">Synced: 2026-12-29 19:05 UTC</text>
+
+    <!-- Right Terminal Header -->
+    <text x="372" y="86" class="mono" font-weight="700" fill="#00f5ff">ythushmitha-coder@github</text>
+    <text x="592" y="86" class="cc">────────────────────────────────────</text>
+    <rect x="960" y="73" width="8" height="15" rx="1" fill="#00f5ff" class="cur"/>
+
+  <text x="372" y="118" class="mono"><tspan class="k">OS</tspan><tspan class="cc"> .................... </tspan><tspan fill="#a5d6ff">Windows 11 / Linux / Web</tspan></text>
+  <text x="372" y="142" class="mono"><tspan class="k">Uptime</tspan><tspan class="cc"> ................ </tspan><tspan fill="#3fb950">9m 10d</tspan></text>
+  <text x="372" y="166" class="mono"><tspan class="k">Host</tspan><tspan class="cc"> .................. </tspan><tspan fill="#a5d6ff">yasiruind.space</tspan></text>
+  <text x="372" y="190" class="mono"><tspan class="k">Role</tspan><tspan class="cc"> .................. </tspan><tspan fill="#c084fc">Web · Software · Cybersec</tspan></text>
+  <text x="372" y="214" class="mono"><tspan class="k">Languages.Code</tspan><tspan class="cc"> ........ </tspan><tspan fill="#a5d6ff">Rust, TS, JS, Python</tspan></text>
+  <text x="372" y="238" class="mono"><tspan class="k">Languages.Active</tspan><tspan class="cc"> ...... </tspan><tspan fill="#00f5ff">Rust</tspan></text>
+  <text x="372" y="262" class="mono"><tspan class="k">Stack.Web</tspan><tspan class="cc"> ............. </tspan><tspan fill="#a5d6ff">Node.js, Express, React, Tailwind</tspan></text>
+  <text x="372" y="286" class="mono"><tspan class="k">IDE</tspan><tspan class="cc"> ................... </tspan><tspan fill="#a5d6ff">VS Code, Git, Docker, Figma</tspan></text>
+  <text x="372" y="318" class="mono" font-weight="700" fill="#f0f6fc">- Contact</text><text x="458" y="318" class="cc">──────────────────────────────────────</text>
+  <text x="372" y="342" class="mono"><tspan class="k">Email</tspan><tspan class="cc"> ................. </tspan><tspan fill="#a5d6ff">itzyassa@pm.me</tspan></text>
+  <text x="372" y="366" class="mono"><tspan class="k">X / Telegram</tspan><tspan class="cc"> .......... </tspan><tspan fill="#a5d6ff">@blexgz</tspan></text>
+  <text x="372" y="390" class="mono"><tspan class="k">Discord</tspan><tspan class="cc"> ............... </tspan><tspan fill="#818cf8">dsc.gg/yasiru</tspan></text>
+  <text x="372" y="422" class="mono" font-weight="700" fill="#f0f6fc">- GitHub Stats</text><text x="502" y="422" class="cc">──────────────────────────────────</text>
+  <text x="372" y="446" class="mono"><tspan class="k">Repos / Stars</tspan><tspan class="cc"> ......... </tspan><tspan fill="#3fb950">2 public  |  0 stars  |  0 forks</tspan></text>
+  <text x="372" y="470" class="mono"><tspan class="k">Network</tspan><tspan class="cc"> ............... </tspan><tspan fill="#a5d6ff">1 follower  |  4 following</tspan></text>
+  <text x="372" y="494" class="mono"><tspan class="k">Activity</tspan><tspan class="cc"> .............. </tspan><tspan fill="#00f5ff">Live API  ·  Latest: queststub-v1</tspan></text>
+
+    <!-- Subtle Animated Footer Progress Sweep -->
+    <rect x="0" y="534" width="1000" height="4" fill="#21262d"/>
+    <rect x="-240" y="534" width="240" height="4" fill="url(#hdrBar)">
+      <animate attributeName="x" from="-240" to="1000" dur="5.2s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+  <rect x="0.75" y="0.75" width="998.5" height="536.5" rx="15.25" fill="none" stroke="#21262d" stroke-width="1.5"/>
+</svg>

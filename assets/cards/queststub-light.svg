@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 506 126" width="506" height="126" role="img" aria-label="QuestStub Utility — RUST">
+  <defs>
+    <clipPath id="clip"><rect x="8" y="8" width="490" height="110" rx="14"/></clipPath>
+    <linearGradient id="tileShade" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.16"/>
+    </linearGradient>
+  </defs>
+  <style>
+    .tag { font-family: 'JetBrains Mono', Consolas, monospace; font-size: 9.5px; font-weight: 700; fill: #38bdf8; letter-spacing: 0.9px; }
+    .title { font-family: 'Segoe UI', -apple-system, Roboto, sans-serif; font-size: 16.5px; font-weight: 700; fill: #0f172a; }
+    .desc { font-family: 'Segoe UI', -apple-system, Roboto, sans-serif; font-size: 11.8px; fill: #475569; }
+    .live { font-family: 'JetBrains Mono', Consolas, monospace; font-size: 9px; font-weight: 700; fill: #c2410c; letter-spacing: 0.8px; }
+    .bob { animation: bobY 3.8s ease-in-out infinite; }
+    @keyframes bobY { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-2.4px); } }
+    .arr { animation: arrMove 2.2s ease-in-out infinite; }
+    @keyframes arrMove { 0%, 100% { transform: translate(0px, 0px); } 50% { transform: translate(2.5px, -2.5px); } }
+  </style>
+  <g clip-path="url(#clip)">
+    <rect x="8" y="8" width="490" height="110" fill="#ffffff"/>
+    <rect x="26" y="8" width="102" height="3.2" rx="1.6" fill="#38bdf8"/>
+
+    <!-- Watermark Icon -->
+    <g transform="translate(418, 16) rotate(-10) scale(4.8)" fill="#38bdf8" opacity="0.09">
+      <path d="M12 2 3 7v10l9 5 9-5V7l-9-5zm0 2.3L18.6 8 12 11.7 5.4 8 12 4.3zM5 9.8l6 3.3v6.6l-6-3.3V9.8zm8 9.9v-6.6l6-3.3v6.6l-6 3.3z"/>
+    </g>
+
+    <!-- App Icon Tile -->
+    <rect x="26" y="39" width="48" height="48" rx="13" fill="#0284c7"/>
+    <rect x="26" y="39" width="48" height="48" rx="13" fill="url(#tileShade)"/>
+    <g class="bob">
+      <g transform="translate(38, 51)" fill="#ffffff">
+        <path d="M12 2 3 7v10l9 5 9-5V7l-9-5zm0 2.3L18.6 8 12 11.7 5.4 8 12 4.3zM5 9.8l6 3.3v6.6l-6-3.3V9.8zm8 9.9v-6.6l6-3.3v6.6l-6 3.3z"/>
+      </g>
+    </g>
+
+    <!-- Text Content -->
+    <text x="88" y="44" class="tag">RUST · WINDOWS DESKTOP</text>
+    <text x="88" y="69" class="title">QuestStub Utility</text>
+    <text x="88" y="92" class="desc">Standalone Rust app, Discord RPC &amp; web installer.</text>
+
+    <!-- Status Pill + Arrow -->
+    <rect x="404" y="24" width="58" height="18" rx="9" fill="#ffedd5" fill-opacity="0.94"/>
+    <circle cx="415" cy="33" r="3" fill="#c2410c">
+      <animate attributeName="opacity" values="1;0.3;1" dur="1.8s" repeatCount="indefinite"/>
+    </circle>
+    <text x="424" y="36" class="live">RUST</text>
+    <g class="arr">
+      <g transform="translate(468, 26)" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 11L11 3M5 3h6v6"/>
+      </g>
+    </g>
+
+    <rect x="8.75" y="8.75" width="488.5" height="108.5" rx="13.25" fill="none" stroke="#cbd5e1" stroke-opacity="0.65" stroke-width="1.3"/>
+  </g>
+</svg>
