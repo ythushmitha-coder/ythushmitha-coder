@@ -4,6 +4,8 @@
 from pathlib import Path
 from xml.sax.saxutils import escape
 
+from sri_lanka_path import SRI_LANKA_PATHS
+
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "assets"
 
@@ -93,7 +95,14 @@ def build_hero(theme: str) -> str:
     border_col = "#1e293b" if theme == "dark" else "#cbd5e1"
     term_bg = "#0a0f1d" if theme == "dark" else "#f1f5f9"
     logo_fill = "url(#logo-grad)"
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 250" width="1000" height="250" role="img" aria-label="Yasiru Thushmitha — Web &amp; Software Developer · Cybersecurity Researcher">
+    lk_fill_op = "0.28" if theme == "dark" else "0.14"
+    lk_dots_col = t["cyan"] if theme == "dark" else t["indigo"]
+    lk_dots_op = "0.38" if theme == "dark" else "0.24"
+    lk_glow_op = "0.28" if theme == "dark" else "0.12"
+    lk_paths_fill = "\n        ".join(f'<path d="{d}"/>' for d in SRI_LANKA_PATHS)
+    lk_paths_outline = "\n        ".join(f'<path d="{d}"/>' for d in SRI_LANKA_PATHS[:1])
+    lk_paths_clip = "\n        ".join(f'<path d="{d}"/>' for d in SRI_LANKA_PATHS)
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 250" width="1000" height="250" role="img" aria-label="Yasiru Thushmitha — Web &amp; Software Developer · Cybersecurity Researcher · Sri Lanka">
   <defs>
     <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="{t['bg0']}"/>
@@ -110,6 +119,16 @@ def build_hero(theme: str) -> str:
       <stop offset="55%" stop-color="{t['cobalt']}"/>
       <stop offset="100%" stop-color="{t['violet']}"/>
     </linearGradient>
+    <linearGradient id="lk-fill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="{t['cyan']}" stop-opacity="{lk_fill_op}"/>
+      <stop offset="52%" stop-color="{t['cobalt']}" stop-opacity="{lk_fill_op}"/>
+      <stop offset="100%" stop-color="{t['violet']}" stop-opacity="{lk_fill_op}"/>
+    </linearGradient>
+    <linearGradient id="lk-stroke" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="{t['emerald']}"/>
+      <stop offset="48%" stop-color="{t['cyan']}"/>
+      <stop offset="100%" stop-color="{t['indigo']}"/>
+    </linearGradient>
     <linearGradient id="scan-grad" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="{t['cyan']}" stop-opacity="0"/>
       <stop offset="50%" stop-color="{t['cyan']}" stop-opacity="0.85"/>
@@ -120,14 +139,23 @@ def build_hero(theme: str) -> str:
       <stop offset="100%" stop-color="{t['cyan']}" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="orb-2" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="{t['violet']}" stop-opacity="{t['orb_op']}"/>
+      <stop offset="0%" stop-color="{t['indigo']}" stop-opacity="{lk_glow_op}"/>
+      <stop offset="60%" stop-color="{t['violet']}" stop-opacity="0.1"/>
       <stop offset="100%" stop-color="{t['violet']}" stop-opacity="0"/>
     </radialGradient>
     <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
       <path d="M 32 0 L 0 0 0 32" fill="none" stroke="{t['grid']}" stroke-width="0.75"/>
     </pattern>
+    <pattern id="lk-dots" width="8" height="8" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="1.15" fill="{lk_dots_col}" opacity="{lk_dots_op}"/>
+    </pattern>
     <clipPath id="card-clip">
       <rect x="0" y="0" width="1000" height="250" rx="18"/>
+    </clipPath>
+    <clipPath id="lk-clip">
+      <g transform="translate(825, 126) scale(0.0205, -0.0205) translate(-5115, -5120)">
+        {lk_paths_clip}
+      </g>
     </clipPath>
   </defs>
 
@@ -151,86 +179,63 @@ def build_hero(theme: str) -> str:
       fill: {t['pill_text']};
       letter-spacing: 1px;
     }}
+    .brand-text {{
+      font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+      fill: {t['text_sub']};
+      letter-spacing: 0.7px;
+    }}
     .role-text {{
       font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
       font-size: 14px;
       fill: {t['text_sub']};
       opacity: 0;
     }}
-    .code-float {{
+    .coord-text {{
       font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
-      font-size: 10.5px;
-      fill: {t['dim']};
+      font-size: 9.5px;
+      font-weight: 600;
+      fill: {t['muted']};
+      letter-spacing: 0.6px;
     }}
 
-    /* STAGE 1 -> 3: Logo appears centered, holds, glides right */
-    .logo-stage {{
-      animation: logoFlow 2.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }}
-    @keyframes logoFlow {{
-      0%   {{ opacity: 0; transform: translate(-330px, -24px); }}
-      14%  {{ opacity: 1; transform: translate(-330px, -24px); }}
-      58%  {{ opacity: 1; transform: translate(-330px, -24px); }}
-      100% {{ opacity: 1; transform: translate(0px, 0px); }}
-    }}
-    .logo-pop {{
-      animation: popIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }}
-    @keyframes popIn {{
-      0%   {{ transform: scale(0.45); opacity: 0; }}
-      65%  {{ transform: scale(1.1);  opacity: 1; }}
-      100% {{ transform: scale(1);    opacity: 1; }}
-    }}
-
-    /* STAGE 2 -> 3: Title appears centered under logo, glides left */
-    .title-stage {{
-      animation: titleFlow 2.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }}
-    @keyframes titleFlow {{
-      0%   {{ opacity: 0; transform: translate(266px, 56px); }}
-      26%  {{ opacity: 0; transform: translate(266px, 56px); }}
-      46%  {{ opacity: 1; transform: translate(266px, 46px); }}
-      58%  {{ opacity: 1; transform: translate(266px, 46px); }}
-      100% {{ opacity: 1; transform: translate(0px, 0px); }}
-    }}
-
-    /* STAGE 4: Reveal orbital rings and left details */
-    .rings-reveal {{
+    /* INTRO REVEALS (no transform collision with SVG translate attributes) */
+    .lk-reveal {{
       opacity: 0;
-      animation: ringsIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) 2.4s forwards;
+      animation: lkIn 0.85s ease-out 0.15s forwards;
     }}
-    @keyframes ringsIn {{
-      0%   {{ opacity: 0; transform: scale(0.48); }}
-      100% {{ opacity: 1; transform: scale(1); }}
+    @keyframes lkIn {{
+      0%   {{ opacity: 0; }}
+      100% {{ opacity: 1; }}
+    }}
+    .title-reveal {{
+      opacity: 0;
+      animation: slideUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
     }}
     .accent-reveal {{
       opacity: 0;
       transform-origin: 42px 120px;
-      animation: barGrow 0.6s cubic-bezier(0.22, 1, 0.36, 1) 2.45s forwards;
+      animation: barGrow 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.35s forwards;
     }}
     @keyframes barGrow {{
       0%   {{ opacity: 0; transform: scaleX(0); }}
       100% {{ opacity: 1; transform: scaleX(1); }}
     }}
-    .left-pill   {{ opacity: 0; animation: slideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 2.55s forwards; }}
-    .left-term   {{ opacity: 0; animation: slideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 2.75s forwards; }}
-    .left-handle {{ opacity: 0; animation: slideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 2.95s forwards; }}
-    .circuits    {{ opacity: 0; animation: fadeIn 0.8s ease-out 2.7s forwards; }}
+    .left-pill   {{ opacity: 0; animation: slideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards; }}
+    .left-term   {{ opacity: 0; animation: slideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.45s forwards; }}
+    .left-handle {{ opacity: 0; animation: slideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.6s forwards; }}
 
     @keyframes slideUp {{
       0%   {{ opacity: 0; transform: translateY(10px); }}
       100% {{ opacity: 1; transform: translateY(0px); }}
     }}
-    @keyframes fadeIn {{
-      0%   {{ opacity: 0; }}
-      100% {{ opacity: 1; }}
-    }}
 
     /* CONTINUOUS AMBIENT MOTION */
-    .r1 {{ animation: cycle 12s infinite 2.9s; }}
-    .r2 {{ animation: cycle 12s infinite 5.9s; }}
-    .r3 {{ animation: cycle 12s infinite 8.9s; }}
-    .r4 {{ animation: cycle 12s infinite 11.9s; }}
+    .r1 {{ animation: cycle 12s infinite 0.7s; }}
+    .r2 {{ animation: cycle 12s infinite 3.7s; }}
+    .r3 {{ animation: cycle 12s infinite 6.7s; }}
+    .r4 {{ animation: cycle 12s infinite 9.7s; }}
     @keyframes cycle {{
       0%   {{ opacity: 0; transform: translateY(5px); }}
       5%   {{ opacity: 1; transform: translateY(0px); }}
@@ -244,7 +249,7 @@ def build_hero(theme: str) -> str:
       50% {{ opacity: 0; }}
     }}
     .pulse-ring {{
-      animation: pulse 2.2s ease-out infinite 2.8s;
+      animation: pulse 2.2s ease-out infinite;
     }}
     @keyframes pulse {{
       0%   {{ transform: scale(1); opacity: 0.85; }}
@@ -258,10 +263,10 @@ def build_hero(theme: str) -> str:
       100% {{ transform: translateX(1000px); }}
     }}
     .float-a {{ animation: floatY 4.4s ease-in-out infinite; }}
-    .float-b {{ animation: floatY 5.2s ease-in-out infinite 1.2s; }}
+    .float-b {{ animation: floatY 5.2s ease-in-out infinite 1.1s; }}
     @keyframes floatY {{
       0%, 100% {{ transform: translateY(0px); }}
-      50%      {{ transform: translateY(-5px); }}
+      50%      {{ transform: translateY(-4px); }}
     }}
   </style>
 
@@ -272,23 +277,13 @@ def build_hero(theme: str) -> str:
 
     <!-- Ambient Orbs -->
     <circle cx="170" cy="48" r="200" fill="url(#orb-1)"/>
-    <circle cx="830" cy="125" r="190" fill="url(#orb-2)"/>
+    <circle cx="825" cy="126" r="195" fill="url(#orb-2)"/>
 
     <!-- Top glowing border sweep -->
     <rect x="0" y="0" width="1000" height="3" fill="url(#accent-grad)" opacity="0.4"/>
     <rect x="0" y="0" width="320" height="3" fill="url(#scan-grad)" class="scan"/>
 
-    <!-- Subtle circuit lines on bottom-right -->
-    <g class="circuits" stroke="{t['border']}" stroke-width="1.2" fill="none">
-      <path d="M 650 220 L 700 220 L 718 202 L 758 202"/>
-      <circle cx="650" cy="220" r="2.6" fill="{t['cyan']}" stroke="none"/>
-      <path d="M 906 54 L 944 54 L 962 72 L 992 72"/>
-      <circle cx="962" cy="72" r="2.4" fill="{t['indigo']}" stroke="none"/>
-      <text x="642" y="38" class="code-float" opacity="0.65">fn secure() -&gt; bool</text>
-      <text x="688" y="236" class="code-float" opacity="0.55">0x7F · CLEAN ARCH</text>
-    </g>
-
-    <!-- Status Pill (Top Left) -->
+    <!-- LEFT COLUMN: Status Pill + YasiruIND Y Brand Chip -->
     <g class="left-pill">
       <rect x="42" y="32" width="222" height="26" rx="13" fill="{t['pill_bg']}" stroke="{t['emerald']}" stroke-opacity="0.45" stroke-width="1"/>
       <g transform="translate(56, 45)">
@@ -296,14 +291,21 @@ def build_hero(theme: str) -> str:
         <circle r="3.6" fill="{t['emerald']}"/>
       </g>
       <text x="69" y="49" class="badge-text">OPEN TO BUILD &amp; SECURE</text>
+
+      <!-- Compact YasiruIND Y Brand Emblem Chip -->
+      <rect x="274" y="32" width="104" height="26" rx="13" fill="{t['panel']}" stroke="{border_col}" stroke-width="1"/>
+      <g transform="translate(282, 35) scale(0.038)">
+        <path d="{Y_PATH}" fill="{logo_fill}" stroke="{t['cobalt']}" stroke-width="16" stroke-linejoin="round" stroke-linecap="round"/>
+      </g>
+      <text x="303" y="49" class="brand-text">YasiruIND</text>
     </g>
 
-    <!-- Title (Split Animation: Center -> Left) -->
-    <g class="title-stage">
+    <!-- Title -->
+    <g class="title-reveal">
       <text x="42" y="106" class="title">Yasiru Thushmitha</text>
     </g>
 
-    <!-- Accent bar below title -->
+    <!-- Accent bar -->
     <g class="accent-reveal">
       <rect x="42" y="119" width="128" height="3.5" rx="1.75" fill="url(#accent-grad)"/>
       <circle cx="178" cy="120.75" r="2.6" fill="{t['emerald']}"/>
@@ -320,53 +322,95 @@ def build_hero(theme: str) -> str:
       <rect x="536" y="150" width="8" height="17" rx="1.5" fill="{t['cyan']}" class="cursor"/>
     </g>
 
-    <!-- Bottom Handle / Links Strip -->
+    <!-- Bottom Handle / Location Strip -->
     <g class="left-handle">
       <text x="42" y="210" class="handle">@ythushmitha-coder  ·  yasiruind.space  ·  Sri Lanka</text>
     </g>
 
-    <!-- Right-side Orbital Rings + YasiruIND Geometric Y Monogram -->
-    <g transform="translate(830, 125)" class="logo-stage">
-      <!-- Expanding Orbital Rings -->
-      <g class="rings-reveal">
-        <circle r="92" fill="none" stroke="{t['cyan']}" stroke-width="1" stroke-dasharray="5 9" opacity="0.45">
-          <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="22s" repeatCount="indefinite"/>
+    <!-- RIGHT COLUMN: Cyber Sri Lanka Vector Map (outer translate isolated from CSS transform!) -->
+    <g transform="translate(825, 126)">
+      <g class="lk-reveal">
+        <!-- Subtle Sonar Crosshairs -->
+        <line x1="-156" y1="0" x2="156" y2="0" stroke="{t['border']}" stroke-width="0.9" stroke-dasharray="4 6" opacity="0.55"/>
+        <line x1="0" y1="-114" x2="0" y2="114" stroke="{t['border']}" stroke-width="0.9" stroke-dasharray="4 6" opacity="0.45"/>
+
+        <!-- Rotating Radar Framing Rings -->
+        <circle r="110" fill="none" stroke="{t['cyan']}" stroke-width="1" stroke-dasharray="5 9" opacity="0.32">
+          <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="28s" repeatCount="indefinite"/>
         </circle>
-        <circle r="76" fill="none" stroke="{t['indigo']}" stroke-width="1.3" stroke-dasharray="32 14 8 14" opacity="0.65">
-          <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="14s" repeatCount="indefinite"/>
+        <circle r="92" fill="none" stroke="{t['indigo']}" stroke-width="1.15" stroke-dasharray="28 16 8 16" opacity="0.42">
+          <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="18s" repeatCount="indefinite"/>
         </circle>
-        <circle r="62" fill="none" stroke="{t['emerald']}" stroke-width="0.9" opacity="0.35"/>
-
-        <!-- Orbiting Nodes -->
         <g>
-          <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="11s" repeatCount="indefinite"/>
-          <circle cx="92" cy="0" r="4" fill="{t['cyan']}"/>
-          <circle cx="-92" cy="0" r="3" fill="{t['emerald']}"/>
+          <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="13s" repeatCount="indefinite"/>
+          <circle cx="110" cy="0" r="3.4" fill="{t['cyan']}" opacity="0.85"/>
+          <circle cx="-110" cy="0" r="2.6" fill="{t['emerald']}" opacity="0.8"/>
         </g>
-        <g>
-          <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="8s" repeatCount="indefinite"/>
-          <circle cx="0" cy="-76" r="3.4" fill="{t['indigo']}"/>
+
+        <!-- Circuit Connector Lines Framing the Island -->
+        <g stroke="{t['border']}" stroke-width="1.1" fill="none" opacity="0.85">
+          <path d="M -185 88 L -132 88 L -112 68 L -88 68"/>
+          <circle cx="-185" cy="88" r="2.5" fill="{t['cyan']}" stroke="none"/>
+          <path d="M 88 -54 L 118 -54 L 136 -36 L 168 -36"/>
+          <circle cx="168" cy="-36" r="2.5" fill="{t['indigo']}" stroke="none"/>
         </g>
+      </g>
+    </g>
+
+    <!-- Actual Sri Lanka Island Vector Layers -->
+    <g class="lk-reveal">
+      <!-- Soft Translucent Island Fill -->
+      <g transform="translate(825, 126) scale(0.0205, -0.0205) translate(-5115, -5120)" fill="url(#lk-fill)">
+        {lk_paths_fill}
       </g>
 
-      <!-- Emblem Core Disc -->
-      <g class="logo-pop">
-        <circle r="54" fill="{t['panel']}" stroke="{border_col}" stroke-width="1.5"/>
-        <circle r="48" fill="{t['cobalt']}" opacity="0.14"/>
-        <!-- Official YasiruIND Geometric Y Logo -->
-        <g transform="translate(-40, -43) scale(0.16)">
-          <path d="{Y_PATH}" fill="{logo_fill}" stroke="{t['cobalt']}" stroke-width="18" stroke-linejoin="round" stroke-linecap="round"/>
-        </g>
+      <!-- Cyber Dot-Grid Clipped Inside Sri Lanka -->
+      <rect x="750" y="12" width="150" height="226" fill="url(#lk-dots)" clip-path="url(#lk-clip)"/>
+
+      <!-- Glowing Gradient Coastline Outline -->
+      <g transform="translate(825, 126) scale(0.0205, -0.0205) translate(-5115, -5120)" fill="none" stroke="url(#lk-stroke)" stroke-width="105" stroke-linejoin="round" stroke-linecap="round">
+        {lk_paths_outline}
       </g>
 
-      <!-- Floating Corner Tags -->
-      <g class="float-a circuits">
-        <rect x="-126" y="-82" width="52" height="20" rx="10" fill="{t['cyan_pill_bg']}" stroke="{t['cyan']}" stroke-opacity="0.5" stroke-width="0.9"/>
-        <text x="-100" y="-68.5" text-anchor="middle" font-family="'JetBrains Mono', Consolas, monospace" font-size="9.5" font-weight="700" fill="{t['cyan']}">RUST</text>
+      <!-- Subtle Animated Coastline Signal Pulse -->
+      <g transform="translate(825, 126) scale(0.0205, -0.0205) translate(-5115, -5120)" fill="none" stroke="{t['cyan']}" stroke-width="135" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="2800 18000" opacity="0.85">
+        <animate attributeName="stroke-dashoffset" from="20800" to="0" dur="6.5s" repeatCount="indefinite"/>
+        {lk_paths_outline}
       </g>
-      <g class="float-b circuits">
-        <rect x="66" y="60" width="54" height="20" rx="10" fill="{t['violet_pill_bg']}" stroke="{t['indigo']}" stroke-opacity="0.5" stroke-width="0.9"/>
-        <text x="93" y="73.5" text-anchor="middle" font-family="'JetBrains Mono', Consolas, monospace" font-size="9.5" font-weight="700" fill="{t['indigo']}">SEC</text>
+
+      <!-- Network Nodes: Jaffna -> Kandy -> Colombo -->
+      <g fill="none" stroke="{t['cyan']}" stroke-width="1.1" stroke-dasharray="3 4" opacity="0.65">
+        <path d="M 797 36 L 810 154 L 777 177"/>
+      </g>
+
+      <!-- Jaffna Node -->
+      <circle cx="797" cy="36" r="2.8" fill="{t['indigo']}"/>
+      <!-- Kandy Node -->
+      <circle cx="810" cy="154" r="3" fill="{t['cyan']}">
+        <animate attributeName="opacity" values="1;0.4;1" dur="2.6s" repeatCount="indefinite"/>
+      </circle>
+
+      <!-- Colombo Primary Pulsing Location Beacon -->
+      <g transform="translate(777, 177)">
+        <circle r="4.5" fill="{t['emerald']}" opacity="0.6" class="pulse-ring"/>
+        <circle r="4" fill="{t['emerald']}" stroke="{t['bg0']}" stroke-width="1.5"/>
+      </g>
+
+      <!-- Floating Island Metadata Chips -->
+      <g class="float-a">
+        <rect x="650" y="164" width="114" height="24" rx="12" fill="{t['panel']}" stroke="{t['emerald']}" stroke-opacity="0.55" stroke-width="1"/>
+        <circle cx="664" cy="176" r="3" fill="{t['emerald']}"/>
+        <text x="673" y="179.5" class="coord-text" fill="{t['text_sub']}">LK · COLOMBO</text>
+      </g>
+
+      <g class="float-b">
+        <rect x="896" y="42" width="66" height="20" rx="10" fill="{t['cyan_pill_bg']}" stroke="{t['cyan']}" stroke-opacity="0.5" stroke-width="0.9"/>
+        <text x="929" y="55.5" text-anchor="middle" font-family="'JetBrains Mono', Consolas, monospace" font-size="9" font-weight="700" fill="{t['cyan']}">6.93°N</text>
+      </g>
+
+      <g class="float-a">
+        <rect x="896" y="190" width="68" height="20" rx="10" fill="{t['violet_pill_bg']}" stroke="{t['indigo']}" stroke-opacity="0.5" stroke-width="0.9"/>
+        <text x="930" y="203.5" text-anchor="middle" font-family="'JetBrains Mono', Consolas, monospace" font-size="9" font-weight="700" fill="{t['indigo']}">79.85°E</text>
       </g>
     </g>
 
