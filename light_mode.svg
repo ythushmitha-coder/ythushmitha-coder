@@ -85,7 +85,7 @@
     </g>
 
     <rect x="54" y="454" width="258" height="32" rx="8" fill="#ffffff" stroke="#d0d7de" stroke-width="1"/>
-    <text x="183" y="474" text-anchor="middle" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5" fill="#475569">Synced: 2026-12-30 01:14 UTC</text>
+    <text x="183" y="474" text-anchor="middle" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5" fill="#475569">Synced: 2026-12-30 09:03 UTC</text>
 
     <!-- Right Terminal Header -->
     <text x="372" y="86" class="mono" font-weight="700" fill="#0284c7">ythushmitha-coder@github</text>
@@ -93,7 +93,7 @@
     <rect x="960" y="73" width="8" height="15" rx="1" fill="#0284c7" class="cur"/>
 
   <text x="372" y="118" class="mono"><tspan class="k">OS</tspan><tspan class="cc"> .................... </tspan><tspan fill="#0369a1">Windows 11 / Linux / Web</tspan></text>
-  <text x="372" y="142" class="mono"><tspan class="k">Uptime</tspan><tspan class="cc"> ................ </tspan><tspan fill="#059669">9m 10d</tspan></text>
+  <text x="372" y="142" class="mono"><tspan class="k">Uptime</tspan><tspan class="cc"> ................ </tspan><tspan fill="#059669">9m 11d</tspan></text>
   <text x="372" y="166" class="mono"><tspan class="k">Host</tspan><tspan class="cc"> .................. </tspan><tspan fill="#0369a1">yasiruind.space</tspan></text>
   <text x="372" y="190" class="mono"><tspan class="k">Role</tspan><tspan class="cc"> .................. </tspan><tspan fill="#7c3aed">Web · Software · Cybersec</tspan></text>
   <text x="372" y="214" class="mono"><tspan class="k">Languages.Code</tspan><tspan class="cc"> ........ </tspan><tspan fill="#0369a1">Rust, TS, JS, Python</tspan></text>
